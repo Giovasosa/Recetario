@@ -1,0 +1,42 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Cuestionario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Cuestionario</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="resultado" *ngIf="finalizado">
+    <ion-icon name="trophy-outline"></ion-icon>
+    <h2>¡Terminaste!</h2>
+    <p>Puntaje: {{ puntaje }} / {{ preguntas.length }}</p>
+    <ion-button (click)="reiniciar()">Volver a intentar</ion-button>
+  </div>
+
+  <div class="pregunta" *ngIf="!finalizado && preguntaActual">
+    <p class="progreso">Pregunta {{ indiceActual + 1 }} de {{ preguntas.length }}</p>
+    <h2>{{ preguntaActual.texto }}</h2>
+
+    <ion-list>
+      <!-- una vez elegida la opción, pinto verde la correcta y roja la elegida si estaba mal -->
+      <ion-item
+        *ngFor="let opcion of preguntaActual.opciones; let i = index"
+        button="true"
+        [disabled]="opcionSeleccionada !== null"
+        (click)="seleccionarOpcion(i)"
+        [color]="opcionSeleccionada === null ? undefined : (i === preguntaActual.respuestaCorrecta ? 'success' : (i === opcionSeleccionada ? 'danger' : undefined))"
+      >
+        <ion-label>{{ opcion }}</ion-label>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" [disabled]="opcionSeleccionada === null" (click)="siguientePregunta()">
+      {{ indiceActual < preguntas.length - 1 ? 'Siguiente' : 'Ver resultado' }}
+    </ion-button>
+  </div>
+</ion-content>
