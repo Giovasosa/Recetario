@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { Pregunta } from '../models/pregunta.model';
 
+// Preguntas de prueba
 const PREGUNTAS_MOCK: Pregunta[] = [
   {
     id: 1,
@@ -38,6 +39,7 @@ const PREGUNTAS_MOCK: Pregunta[] = [
 // 'root' = un solo service para toda la app, igual que RecetasService
 @Injectable({ providedIn: 'root' })
 export class CuestionarioService {
+  // Devuelve un Observable
   getPreguntas(): Observable<Pregunta[]> {
     return of(PREGUNTAS_MOCK);
   }
