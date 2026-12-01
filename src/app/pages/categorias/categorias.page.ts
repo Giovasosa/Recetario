@@ -11,11 +11,23 @@ import { CategoriaResumen, RecetasService } from '../../services/recetas.service
 })
 export class CategoriasPage implements OnInit {
   categorias$!: Observable<CategoriaResumen[]>;
+  // mientras sea true, muestro el spinner
+  cargando = true;
+  // si falla la lectura del JSON, muestro un mensaje de error
+  error = false;
 
   // Router sirve para navegar desde código, no solo con un link en el HTML
-  constructor(private recetasService: RecetasService, private router: Router) {}
+  constructor(private recetasService: RecetasService, private router: Router) { }
 
   ngOnInit() {
+    // pido al service que lea el JSON 
+    this.recetasService.cargarRecetas().subscribe({
+      next: () => (this.cargando = false),
+      error: () => {
+        this.cargando = false;
+        this.error = true;
+      },
+    });
     this.categorias$ = this.recetasService.getCategoriasConCantidad();
   }
 
