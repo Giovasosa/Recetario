@@ -16,6 +16,16 @@
     <ion-label>{{ categoriaActiva }}</ion-label>
     <ion-icon name="close-circle"></ion-icon>
   </ion-chip>
+  <!-- mientras se lee el JSON muestro un spinner -->
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <!-- si falló la carga, le aviso al usuario -->
+  <div class="estado" *ngIf="error">
+    <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+    <p>No se pudieron cargar las recetas.</p>
+  </div>
 
   <!-- async = se suscribe solo y se desuscribe solo, no hace falta hacerlo a mano -->
   <ion-list *ngIf="recetas$ | async as recetas">
@@ -32,11 +42,8 @@
           <span><ion-icon name="people-outline"></ion-icon> {{ receta.porciones }} porciones</span>
           <ion-button fill="clear" (click)="toggleFavorito(receta)">
             <!-- cambia de ícono según esté marcada como favorita o no -->
-            <ion-icon
-              slot="icon-only"
-              [name]="receta.favorito ? 'heart' : 'heart-outline'"
-              [color]="receta.favorito ? 'danger' : 'medium'"
-            ></ion-icon>
+            <ion-icon slot="icon-only" [name]="receta.favorito ? 'heart' : 'heart-outline'"
+              [color]="receta.favorito ? 'danger' : 'medium'"></ion-icon>
           </ion-button>
         </div>
       </ion-card-content>
