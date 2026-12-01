@@ -20,6 +20,8 @@
 
   <div class="pregunta" *ngIf="!finalizado && preguntaActual">
     <p class="progreso">Pregunta {{ indiceActual + 1 }} de {{ preguntas.length }}</p>
+      <!-- Barra que se va llenando con cada pregunta -->
+    <ion-progress-bar [value]="progreso"></ion-progress-bar>
     <h2>{{ preguntaActual.texto }}</h2>
 
     <ion-list>

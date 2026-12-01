@@ -32,6 +32,11 @@ export class CuestionarioPage implements OnInit {
   get preguntaActual(): Pregunta | undefined {
     return this.preguntas[this.indiceActual];
   }
+  
+  // Progreso de 0 a 1 que usa la barra
+  get progreso(): number {
+    return (this.indiceActual + 1) / this.preguntas.length;
+  }
 
   seleccionarOpcion(indice: number) {
     // una vez elegida no se puede cambiar
