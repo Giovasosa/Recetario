@@ -3,7 +3,10 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  // rutas de los JSON locales
+  recetasUrl: 'assets/data/recetas.json',
+  preguntasUrl: 'assets/data/preguntas.json',
 };
 
 /*
