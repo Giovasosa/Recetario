@@ -15,12 +15,26 @@ export class CuestionarioPage implements OnInit {
   opcionSeleccionada: number | null = null;
   puntaje = 0;
   finalizado = false;
+  // mientras sea true, muestro el spinner
+  cargando = true;
+  // si falla la lectura del JSON, muestro un mensaje de error
+  error = false;
 
-  constructor(private cuestionarioService: CuestionarioService) {}
+  constructor(private cuestionarioService: CuestionarioService) { }
 
   ngOnInit() {
-    this.cuestionarioService.getPreguntas().subscribe((preguntas) => {
-      this.preguntas = this.mezclar(preguntas); // Mezcla las preguntas al azar
+    // leo las preguntas del JSON
+    this.cuestionarioService.getPreguntas().subscribe({
+      // llegaron: las mezclo al azar y saco el spinner
+      next: (preguntas) => {
+        this.preguntas = this.mezclar(preguntas);
+        this.cargando = false;
+      },
+      // falló la carga: saco el spinner y muestro el error
+      error: () => {
+        this.cargando = false;
+        this.error = true;
+      },
     });
   }
   // Devuelve una lista mezclada al azar
@@ -32,7 +46,7 @@ export class CuestionarioPage implements OnInit {
   get preguntaActual(): Pregunta | undefined {
     return this.preguntas[this.indiceActual];
   }
-  
+
   // Progreso de 0 a 1 que usa la barra
   get progreso(): number {
     return (this.indiceActual + 1) / this.preguntas.length;
@@ -46,7 +60,7 @@ export class CuestionarioPage implements OnInit {
       this.puntaje++;
     }
   }
-// Avanza a la próxima pregunta
+  // Avanza a la próxima pregunta
   siguientePregunta() {
     if (this.indiceActual < this.preguntas.length - 1) {
       this.indiceActual++;
@@ -55,7 +69,7 @@ export class CuestionarioPage implements OnInit {
       this.finalizado = true;
     }
   }
-// Vuelve todo a cero 
+  // Vuelve todo a cero 
   reiniciar() {
     this.indiceActual = 0;
     this.opcionSeleccionada = null;
