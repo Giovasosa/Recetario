@@ -20,6 +20,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/favoritos/favoritos.module').then(m => m.FavoritosPageModule)
       },
       {
+        path: 'cuestionario',
+        loadChildren: () => import('../pages/cuestionario/cuestionario.module').then(m => m.CuestionarioPageModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/recetas',
         pathMatch: 'full'

@@ -17,6 +17,10 @@ const routes: Routes = [
   {
     path: 'favoritos',
     loadChildren: () => import('./pages/favoritos/favoritos.module').then( m => m.FavoritosPageModule)
+  },
+  {
+    path: 'cuestionario',
+    loadChildren: () => import('./pages/cuestionario/cuestionario.module').then( m => m.CuestionarioPageModule)
   }
 ];
 @NgModule({
