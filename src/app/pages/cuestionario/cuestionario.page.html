@@ -11,6 +11,17 @@
     </ion-toolbar>
   </ion-header>
 
+  <!-- mientras se lee el JSON muestro un spinner -->
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <!-- si falló la carga, le aviso al usuario -->
+  <div class="estado" *ngIf="error">
+    <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+    <p>No se pudieron cargar las preguntas.</p>
+  </div>
+
   <div class="resultado" *ngIf="finalizado">
     <ion-icon name="trophy-outline"></ion-icon>
     <h2>¡Terminaste!</h2>
@@ -20,25 +31,21 @@
 
   <div class="pregunta" *ngIf="!finalizado && preguntaActual">
     <p class="progreso">Pregunta {{ indiceActual + 1 }} de {{ preguntas.length }}</p>
-      <!-- Barra que se va llenando con cada pregunta -->
+    <!-- Barra que se va llenando con cada pregunta -->
     <ion-progress-bar [value]="progreso"></ion-progress-bar>
     <h2>{{ preguntaActual.texto }}</h2>
 
     <ion-list>
       <!-- una vez elegida la opción, pinto verde la correcta y roja la elegida si estaba mal -->
-      <ion-item
-        *ngFor="let opcion of preguntaActual.opciones; let i = index"
-        button="true"
-        [disabled]="opcionSeleccionada !== null"
-        (click)="seleccionarOpcion(i)"
-        [color]="opcionSeleccionada === null ? undefined : (i === preguntaActual.respuestaCorrecta ? 'success' : (i === opcionSeleccionada ? 'danger' : undefined))"
-      >
+      <ion-item *ngFor="let opcion of preguntaActual.opciones; let i = index" button="true"
+        [disabled]="opcionSeleccionada !== null" (click)="seleccionarOpcion(i)"
+        [color]="opcionSeleccionada === null ? undefined : (i === preguntaActual.respuestaCorrecta ? 'success' : (i === opcionSeleccionada ? 'danger' : undefined))">
         <ion-label>{{ opcion }}</ion-label>
       </ion-item>
     </ion-list>
 
     <ion-button expand="block" [disabled]="opcionSeleccionada === null" (click)="siguientePregunta()">
-      {{ indiceActual < preguntas.length - 1 ? 'Siguiente' : 'Ver resultado' }}
+      {{ preguntas.length - 1 > indiceActual ? 'Siguiente' : 'Ver resultado' }}
     </ion-button>
   </div>
 </ion-content>
