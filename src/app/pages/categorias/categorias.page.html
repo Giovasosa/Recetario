@@ -10,6 +10,16 @@
       <ion-title size="large">Categorías</ion-title>
     </ion-toolbar>
   </ion-header>
+  <!-- mientras se lee el JSON muestro un spinner -->
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <!-- si falló la carga, le aviso al usuario -->
+  <div class="estado" *ngIf="error">
+    <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+    <p>No se pudieron cargar las categorías.</p>
+  </div>
 
   <ion-list *ngIf="categorias$ | async as categorias">
     <!-- button="true" hace que el item se vea clickeable -->
