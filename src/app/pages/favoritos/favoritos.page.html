@@ -11,9 +11,20 @@
     </ion-toolbar>
   </ion-header>
 
+  <!-- mientras se lee el JSON muestro un spinner -->
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <!-- si falló la carga, le aviso al usuario -->
+  <div class="estado" *ngIf="error">
+    <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+    <p>No se pudieron cargar los favoritos.</p>
+  </div>
+
   <ion-list *ngIf="favoritos$ | async as favoritos">
     <!-- si no hay favoritos, muestro un mensaje en vez de la lista vacía -->
-    <div class="sin-favoritos" *ngIf="favoritos.length === 0">
+    <div class="sin-favoritos" *ngIf="!cargando && !error && favoritos.length === 0">
       <ion-icon name="heart-outline"></ion-icon>
       <p>Todavía no marcaste ninguna receta como favorita.</p>
     </div>
