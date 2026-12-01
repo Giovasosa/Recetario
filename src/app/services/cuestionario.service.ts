@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Pregunta } from '../models/pregunta.model';
+import { environment } from '../../environments/environment';
 
 // Preguntas de prueba
 const PREGUNTAS_MOCK: Pregunta[] = [
@@ -39,8 +41,11 @@ const PREGUNTAS_MOCK: Pregunta[] = [
 // 'root' = un solo service para toda la app, igual que RecetasService
 @Injectable({ providedIn: 'root' })
 export class CuestionarioService {
-  // Devuelve un Observable
+  // Angular me pasa el HttpClient por el constructor
+  constructor(private http: HttpClient) {}
+
+  // lee las preguntas desde preguntas.json
   getPreguntas(): Observable<Pregunta[]> {
-    return of(PREGUNTAS_MOCK);
+    return this.http.get<Pregunta[]>(environment.preguntasUrl);
   }
 }
