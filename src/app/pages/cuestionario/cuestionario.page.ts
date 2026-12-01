@@ -20,8 +20,12 @@ export class CuestionarioPage implements OnInit {
 
   ngOnInit() {
     this.cuestionarioService.getPreguntas().subscribe((preguntas) => {
-      this.preguntas = preguntas;
+      this.preguntas = this.mezclar(preguntas); // Mezcla las preguntas al azar
     });
+  }
+  // Devuelve una lista mezclada al azar
+  mezclar(lista: Pregunta[]): Pregunta[] {
+    return [...lista].sort(() => Math.random() - 0.5);
   }
 
 
@@ -52,5 +56,6 @@ export class CuestionarioPage implements OnInit {
     this.opcionSeleccionada = null;
     this.puntaje = 0;
     this.finalizado = false;
+    this.preguntas = this.mezclar(this.preguntas); //cada intento mezcla las preguntas
   }
 }
