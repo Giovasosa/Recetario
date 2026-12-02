@@ -4,7 +4,7 @@
         "nombre": "Milanesas a la napolitana",
         "descripcion": "Milanesas de ternera cubiertas con jamón, salsa de tomate y queso gratinado.",
         "categoria": "Carnes",
-        "imagenUrl": "https://picsum.photos/seed/milanesa/400/300",
+        "imagenUrl": "https://www.themealdb.com/images/media/meals/wdfa171763065079.jpg", 
         "tiempoPreparacionMin": 45,
         "porciones": 4,
         "ingredientes": [
@@ -25,7 +25,7 @@
         "nombre": "Tarta de verduras",
         "descripcion": "Tarta salada con acelga, cebolla y huevo sobre masa casera.",
         "categoria": "Vegetariano",
-        "imagenUrl": "https://picsum.photos/seed/tarta/400/300",
+        "imagenUrl": "https://www.themealdb.com/images/media/meals/xrrtss1511555269.jpg",
         "tiempoPreparacionMin": 60,
         "porciones": 6,
         "ingredientes": [
@@ -47,7 +47,7 @@
         "nombre": "Ensalada César",
         "descripcion": "Lechuga, pollo grillado, croutons y aderezo César.",
         "categoria": "Ensaladas",
-        "imagenUrl": "https://picsum.photos/seed/cesar/400/300",
+        "imagenUrl": "https://www.themealdb.com/images/media/meals/6awyvm1782685205.jpg",
         "tiempoPreparacionMin": 20,
         "porciones": 2,
         "ingredientes": [
@@ -69,7 +69,7 @@
         "nombre": "Flan casero",
         "descripcion": "Flan de huevo con dulce de leche y crema.",
         "categoria": "Postres",
-        "imagenUrl": "https://picsum.photos/seed/flan/400/300",
+        "imagenUrl": "https://www.themealdb.com/images/media/meals/0s80wo1764374393.jpg",
         "tiempoPreparacionMin": 90,
         "porciones": 8,
         "ingredientes": [
@@ -90,7 +90,7 @@
         "nombre": "Risotto de hongos",
         "descripcion": "Arroz cremoso con hongos de pino y parmesano.",
         "categoria": "Pastas y arroces",
-        "imagenUrl": "https://picsum.photos/seed/risotto/400/300",
+        "imagenUrl": "https://www.themealdb.com/images/media/meals/xxrxux1503070723.jpg",
         "tiempoPreparacionMin": 40,
         "porciones": 3,
         "ingredientes": [
