@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Pregunta } from '../../models/pregunta.model';
 import { CuestionarioService } from '../../services/cuestionario.service';
 
@@ -20,7 +20,12 @@ export class CuestionarioPage implements OnInit {
   // si falla la lectura del JSON, muestro un mensaje de error
   error = false;
 
-  constructor(private cuestionarioService: CuestionarioService) { }
+    // cdr: para avisarle a Angular que redibuje la pantalla
+  constructor(
+    private cuestionarioService: CuestionarioService,
+    private cdr: ChangeDetectorRef
+  ) { }
+  
 
   ngOnInit() {
     // leo las preguntas del JSON
@@ -29,11 +34,13 @@ export class CuestionarioPage implements OnInit {
       next: (preguntas) => {
         this.preguntas = this.mezclar(preguntas);
         this.cargando = false;
+         this.cdr.markForCheck();
       },
       // falló la carga: saco el spinner y muestro el error
       error: () => {
         this.cargando = false;
         this.error = true;
+        this.cdr.markForCheck();
       },
     });
   }
